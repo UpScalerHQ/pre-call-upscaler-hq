@@ -74,6 +74,9 @@
     max-width: 600px; margin: 0 auto 3rem; line-height: 1.8;
   }
   .hero-sub strong { color: var(--text); font-weight: 600; }
+  /* Tighter hero while the video is off. Stops applying once the video is back. */
+  .hero:not(:has(.hero-video)) { min-height: auto; padding-bottom: 1rem; }
+  .hero:not(:has(.hero-video)) .hero-sub { margin-bottom: 0; }
   .hero-video {
     width: 100%; max-width: 900px; margin: 0 auto 2rem;
     border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #000;
@@ -383,8 +386,35 @@
     .journey-card { opacity: 1; transform: none !important; transition: none; }
   }
 </style>
+<!-- Meta Pixel: UpScaler HQ Biz Data -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2045446869671405');
+fbq('track', 'PageView');
+</script>
+<script>
+/* Records a booking once, only for people who came through the landing page form.
+   Refreshes and reminder links don't count. */
+(function() {
+  var m = document.cookie.match(/(?:^|; )uhq_booking=([^;]+)/);
+  if (!m) return;
+  fbq('track', 'Schedule', {}, { eventID: m[1] });
+  var root = /(^|\.)upscalerhq\.com$/.test(location.hostname) ? '; domain=.upscalerhq.com' : '';
+  document.cookie = 'uhq_booking=; path=/; max-age=0; SameSite=Lax; Secure' + root;
+})();
+</script>
+<!-- End Meta Pixel -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2045446869671405&ev=PageView&noscript=1"/></noscript>
 
 <!-- HERO -->
 <section class="hero">
@@ -396,12 +426,16 @@
 
     <p class="eyebrow"><span class="dot"></span>Your strategy call is confirmed</p>
 
-    <h1 class="hero-headline">Watch this before <span class="accent">your call.</span></h1>
+    <!-- When the video is back, change "Read" to "Watch" in this headline -->
+    <h1 class="hero-headline">Read this before <span class="accent">your call.</span></h1>
 
     <p class="hero-sub">This page exists to make our conversation the most valuable one you've had this year. The 10 to 15 minutes you spend here will genuinely save us 40 minutes on the call.
       <strong>We'll ask if you've been through it, and we might reschedule your call if you haven't.</strong></p>
 
-    <!-- Pre-call video (Wistia) -->
+    <!-- PRE-CALL VIDEO: OFF FOR NOW.
+         To bring it back: 1) swap sna1ubgzdv below for the new Wistia ID,
+         2) delete this note and the closing marker under the video,
+         3) search this file for "When the video is back" and undo the 2 wording changes.
     <div class="hero-video">
       <div class="wistia_responsive_padding" style="padding:56.25% 0 0 0; position:relative;">
         <div class="wistia_responsive_wrapper" style="height:100%; left:0; position:absolute; top:0; width:100%;">
@@ -410,6 +444,7 @@
       </div>
       <script src="https://fast.wistia.net/player.js" async></script>
     </div>
+    END OF PRE-CALL VIDEO -->
 
   </div>
 </section>
@@ -595,7 +630,8 @@
     <div class="faq-list reveal">
       <details class="faq-item">
         <summary>Do I need to prepare anything for the call?</summary>
-        <p class="faq-a">Watch the video at the top of this page. Then have your rough numbers handy: monthly revenue, where your work comes from, your average job value, and roughly how many enquiries you turn into jobs. Be at a computer if you can, because we'll share our screen. And if someone else makes business decisions with you, like a partner, bring them along.</p>
+        <!-- When the video is back, change "Go through this page." to "Watch the video at the top of this page." -->
+        <p class="faq-a">Go through this page. Then have your rough numbers handy: monthly revenue, where your work comes from, your average job value, and roughly how many enquiries you turn into jobs. Be at a computer if you can, because we'll share our screen. And if someone else makes business decisions with you, like a partner, bring them along.</p>
       </details>
       <details class="faq-item">
         <summary>Is the call going to be a hard sell?</summary>
